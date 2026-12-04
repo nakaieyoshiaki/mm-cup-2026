@@ -739,8 +739,9 @@ function b8Card(mg){
     return '<div class="small muted" style="margin:6px 0 4px"><b>'+q[1]+'</b></div><div class="b8g">'+ps.map(function(x){return '<div><b>'+esc(x[3])+'</b><span class="small muted">'+esc(x[1])+'・'+esc(x[2])+'番</span></div>'}).join('')+'</div>';
   }).join('')+'</div>';
 }
+function fixCur(){S.streams.forEach(function(s){if(s.cur>=0&&!S.matches.some(function(m){return m.stream===s.id&&res(m).done}))s.cur=-1})}
 function render(){
-  var y=window.scrollY,body='';
+  fixCur();var y=window.scrollY,body='';
   if(ui.tab==='home')body=homeHtml();
   else if(ui.tab==='sched')body=scheduleHtml();
   else if(ui.tab==='league')body=leagueHtml();
